@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>王者荣耀 · 哪吒敖丙联动福利</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;min-height:100%;font-family:'PingFang SC','Microsoft YaHei','Helvetica Neue',sans-serif;overflow-x:hidden}
+body{background:#0d1a0a}
+
+/* ---------- 背景图 ---------- */
+.bg-image{
+  position:fixed;inset:0;z-index:0;
+  background-image:url('屏幕截图 2026-06-01 201140.png');
+  background-size:cover;background-position:center;
+  background-repeat:no-repeat;
+}
+.bg-overlay{
+  position:fixed;inset:0;
+  background:
+    radial-gradient(ellipse at 30% 20%,rgba(0,210,106,.08) 0%,transparent 50%),
+    radial-gradient(ellipse at 70% 60%,rgba(255,107,0,.06) 0%,transparent 50%),
+    linear-gradient(180deg,rgba(13,26,10,.2) 0%,rgba(13,26,10,.6) 30%,rgba(13,26,10,.85) 60%,rgba(13,26,10,.96) 100%);
+  z-index:1;pointer-events:none
+}
+
+/* ---------- 主容器 ---------- */
+.container{
+  position:relative;z-index:3;width:100%;max-width:420px;
+  margin:0 auto;min-height:100vh;padding-bottom:80px;
+}
+
+/* ---------- 顶部画报 ---------- */
+.hero-banner{
+  position:relative;width:100%;
+  margin-bottom:-40px;z-index:2;
+}
+.hero-banner img{
+  width:100%;display:block;
+  border-radius:0 0 16px 16px;
+}
+.hero-banner::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;
+  height:120px;
+  background:linear-gradient(to bottom,transparent 0%,rgba(13,26,10,.6) 40%,rgba(13,26,10,.95) 100%);
+  border-radius:0 0 16px 16px;
+}
+
+/* ---------- 标题区 ---------- */
+.title-section{
+  text-align:center;padding:0 20px 16px;
+  position:relative;z-index:3;
+}
+.title-section h1{
+  font-size:26px;font-weight:800;
+  color:#ffd700;letter-spacing:3px;
+  text-shadow:0 0 20px rgba(255,215,0,.4),0 2px 4px rgba(0,0,0,.5);
+  margin-bottom:6px;
+}
+.title-section .subtitle{
+  font-size:14px;color:#ff8c00;font-weight:600;
+  letter-spacing:2px;
+  text-shadow:0 1px 3px rgba(0,0,0,.5);
+}
+
+/* ---------- 奖励展示区 ---------- */
+.rewards-section{
+  padding:0 16px;margin-bottom:20px;
+}
+.rewards-title{
+  text-align:center;margin-bottom:14px;
+}
+.rewards-title span{
+  display:inline-block;
+  background:linear-gradient(135deg,#ff6b00,#ff8c00);
+  color:#fff;font-size:13px;font-weight:700;
+  padding:4px 20px;border-radius:20px;
+  letter-spacing:2px;
+  box-shadow:0 4px 15px rgba(255,107,0,.3);
+}
+.rewards-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:10px;justify-items:center;
+}
+.reward-item{
+  background:linear-gradient(145deg,rgba(45,80,22,.5),rgba(13,26,10,.7));
+  border:1px solid rgba(255,107,0,.25);
+  border-radius:12px;
+  padding:12px 8px;text-align:center;
+  backdrop-filter:blur(6px);
+  position:relative;overflow:hidden;
+}
+.reward-item::before{
+  content:'';position:absolute;top:0;left:0;right:0;
+  height:2px;
+  background:linear-gradient(90deg,transparent,rgba(255,215,0,.4),transparent);
+}
+.reward-item .reward-img{
+  width:56px;height:56px;margin:0 auto 8px;
+  border-radius:10px;
+  object-fit:contain;
+  background:rgba(0,0,0,.2);
+  padding:4px;
+}
+.reward-item .reward-name{
+  font-size:12px;color:#fff;font-weight:600;
+  margin-bottom:4px;
+}
+.reward-item .reward-count{
+  font-size:11px;color:#ffd700;font-weight:700;
+}
+
+/* ---------- 进度条 ---------- */
+.progress-section{
+  padding:0 20px;margin-bottom:20px;
+}
+.progress-track{
+  display:flex;align-items:center;justify-content:space-between;
+  position:relative;margin-bottom:8px;
+}
+.progress-track::before{
+  content:'';position:absolute;top:50%;left:0;right:0;
+  height:2px;background:rgba(255,255,255,.15);transform:translateY(-50%);z-index:0;
+}
+.progress-step{
+  position:relative;z-index:1;text-align:center;
+}
+.progress-step .dot{
+  width:10px;height:10px;border-radius:50%;
+  background:#4a7c23;border:2px solid rgba(255,255,255,.3);
+  margin:0 auto 6px;
+}
+.progress-step.active .dot{
+  background:#ff6b00;border-color:#ffd700;
+  box-shadow:0 0 8px rgba(255,107,0,.5);
+}
+.progress-step .label{
+  font-size:10px;color:rgba(255,255,255,.5);
+  white-space:nowrap;
+}
+.progress-step.active .label{
+  color:#ff8c00;font-weight:600;
+}
+
+/* ---------- 滚动通知 ---------- */
+.notify-bar{
+  background:rgba(0,0,0,.5);
+  border-radius:20px;
+  margin:0 20px 20px;
+  padding:6px 14px;
+  overflow:hidden;
+  display:flex;align-items:center;
+}
+.notify-bar::before{
+  content:'📢';font-size:12px;margin-right:8px;flex-shrink:0;
+}
+.notify-text{
+  font-size:11px;color:rgba(255,255,255,.6);
+  white-space:nowrap;
+  animation:marquee 12s linear infinite;
+}
+.notify-text .phone{color:#ff8c00}
+.notify-text .skin{color:#ffd700;font-weight:600}
+@keyframes marquee{
+  0%{transform:translateX(100%)}
+  100%{transform:translateX(-100%)}
+}
+
+/* ---------- 输入区域 ---------- */
+.input-section{
+  padding:0 20px;margin-bottom:16px;
+}
+.input-label{
+  font-size:12px;color:rgba(255,255,255,.5);
+  margin-bottom:8px;padding-left:4px;
+  letter-spacing:1px;
+}
+.input-wrap{
+  background:linear-gradient(135deg,rgba(255,255,255,.95),rgba(255,255,255,.85));
+  border-radius:28px;
+  padding:0 24px;
+  display:flex;align-items:center;gap:10px;
+  height:52px;
+  box-shadow:0 4px 20px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.8);
+  margin-bottom:12px;
+  border:1px solid rgba(255,255,255,.2);
+  transition:box-shadow .2s;
+}
+.input-wrap:focus-within{
+  box-shadow:0 4px 20px rgba(0,0,0,.3),0 0 0 2px rgba(0,210,106,.4);
+}
+.input-wrap .prefix{
+  font-size:17px;color:#333;font-weight:700;
+  flex-shrink:0;
+  padding-right:10px;
+  border-right:1px solid rgba(0,0,0,.1);
+}
+.input-wrap input{
+  flex:1;border:none;outline:none;
+  font-size:17px;color:#333;font-weight:600;
+  background:transparent;
+  letter-spacing:1px;
+  height:100%;
+}
+.input-wrap input::placeholder{
+  color:#bbb;font-size:15px;font-weight:400;
+}
+.input-wrap .send-code-btn{
+  flex-shrink:0;
+  background:linear-gradient(135deg,#ff6b00,#ff8c00);
+  color:#fff;font-size:13px;font-weight:700;
+  border:none;border-radius:20px;
+  padding:8px 16px;cursor:pointer;
+  white-space:nowrap;
+  letter-spacing:1px;
+  box-shadow:0 2px 10px rgba(255,107,0,.3);
+  transition:opacity .2s;
+}
+.input-wrap .send-code-btn:disabled{
+  opacity:.5;cursor:not-allowed;
+}
+.input-wrap .send-code-btn:active:not(:disabled){
+  transform:scale(.95);
+}
+
+
+/* ---------- 协议勾选 ---------- */
+.agree-section{
+  padding:0 24px;margin-bottom:20px;
+  display:flex;align-items:flex-start;gap:8px;
+}
+.agree-section input[type="checkbox"]{
+  width:16px;height:16px;margin-top:2px;
+  accent-color:#ff6b00;flex-shrink:0;
+}
+.agree-section label{
+  font-size:11px;color:rgba(255,255,255,.5);line-height:1.6;
+}
+.agree-section label a{
+  color:#ff8c00;text-decoration:none;
+}
+
+/* ---------- 立即领取按钮 ---------- */
+.claim-btn-section{
+  padding:0 20px;margin-bottom:24px;
+}
+.claim-btn{
+  width:100%;height:56px;border:none;border-radius:28px;
+  font-size:20px;font-weight:800;color:#fff;
+  letter-spacing:4px;cursor:pointer;
+  background:linear-gradient(135deg,#00d26a 0%,#00b894 50%,#009e73 100%);
+  box-shadow:0 6px 25px rgba(0,210,106,.4),inset 0 2px 0 rgba(255,255,255,.2);
+  position:relative;overflow:hidden;
+  transition:transform .15s;
+  text-shadow:0 1px 2px rgba(0,0,0,.2);
+}
+.claim-btn:active{transform:scale(.97)}
+.claim-btn::after{
+  content:'';position:absolute;top:0;left:-100%;
+  width:50%;height:100%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.25),transparent);
+  animation:shimmer 2.5s infinite;
+}
+@keyframes shimmer{0%{left:-100%}100%{left:200%}}
+
+/* ---------- 底部说明 ---------- */
+.rules-section{
+  padding:0 20px;
+}
+.rules-section p{
+  font-size:12px;color:rgba(255,255,255,.45);
+  line-height:2;
+  margin-bottom:6px;
+}
+.rules-section p strong{
+  color:rgba(255,255,255,.7);
+}
+
+/* ---------- Loading 遮罩 ---------- */
+.loading-overlay{
+  position:fixed;inset:0;
+  background:rgba(13,26,10,.92);
+  z-index:100;
+  display:none;align-items:center;justify-content:center;
+  flex-direction:column;gap:24px;
+  backdrop-filter:blur(6px)
+}
+.loading-overlay.active{display:flex}
+.loading-progress{
+  width:200px;height:6px;
+  background:rgba(255,255,255,.1);
+  border-radius:3px;overflow:hidden
+}
+.loading-progress-bar{
+  height:100%;width:0%;
+  background:linear-gradient(90deg,#00d26a,#00ff88);
+  border-radius:3px;
+  transition:width .5s ease;
+  box-shadow:0 0 10px rgba(0,210,106,.5)
+}
+.loading-text{
+  color:#fff;font-size:14px;letter-spacing:1px;
+  text-align:center;min-height:40px;
+}
+.loading-step{
+  opacity:.5;font-size:12px;margin-top:4px;
+  animation:pulse 1s ease-in-out infinite;
+}
+@keyframes pulse{0%,100%{opacity:.5}50%{opacity:1}}
+
+/* ---------- 成功弹窗 ---------- */
+.modal-overlay{
+  position:fixed;inset:0;
+  background:rgba(13,26,10,.88);
+  z-index:200;
+  display:none;align-items:center;justify-content:center;
+  backdrop-filter:blur(8px)
+}
+.modal-overlay.active{display:flex}
+.modal{
+  width:300px;
+  background:linear-gradient(170deg,#1a2d10,#0d1a0a);
+  border-radius:16px;
+  border:1px solid rgba(0,210,106,.3);
+  padding:36px 24px 28px;
+  text-align:center;
+  animation:modal-in .4s ease-out;
+  box-shadow:0 0 40px rgba(0,210,106,.2)
+}
+@keyframes modal-in{
+  from{opacity:0;transform:scale(.8) translateY(30px)}
+  to{opacity:1;transform:scale(1) translateY(0)}
+}
+.modal .check{
+  width:60px;height:60px;border-radius:50%;
+  background:linear-gradient(135deg,#00d26a,#00b894);
+  display:flex;align-items:center;justify-content:center;
+  margin:0 auto 16px;
+  font-size:28px;color:#fff;
+  box-shadow:0 0 25px rgba(0,210,106,.4);
+  animation:check-pop .5s ease-out;
+}
+@keyframes check-pop{
+  0%{transform:scale(0)}
+  50%{transform:scale(1.2)}
+  100%{transform:scale(1)}
+}
+.modal h2{
+  font-size:20px;color:#fff;margin-bottom:10px;
+  letter-spacing:2px;
+}
+.modal p{
+  font-size:13px;color:rgba(255,255,255,.6);
+  line-height:1.8;margin-bottom:20px
+}
+.modal-btn{
+  width:100%;height:48px;border:none;border-radius:24px;
+  background:linear-gradient(135deg,#00d26a,#00b894);
+  color:#fff;font-size:16px;font-weight:700;
+  cursor:pointer;letter-spacing:2px;
+  box-shadow:0 4px 20px rgba(0,210,106,.4);
+  transition:transform .15s;
+}
+.modal-btn:active{transform:scale(.96)}
+
+/* ---------- 抖动动画 ---------- */
+@keyframes shake{
+  0%,100%{transform:translateX(0)}
+  20%{transform:translateX(-6px)}
+  40%{transform:translateX(6px)}
+  60%{transform:translateX(-4px)}
+  80%{transform:translateX(4px)}
+}
+.shake{animation:shake .4s ease-in-out}
+</style>
+</head>
+<body>
+
+<!-- 背景 -->
+<div class="bg-image"></div>
+<div class="bg-overlay"></div>
+
+<!-- 主容器 -->
+<div class="container">
+
+  <!-- 顶部画报 -->
+  <div class="hero-banner">
+    <img src="屏幕截图 2026-06-01 201140.png" alt="活动画报">
+  </div>
+
+  <!-- 标题 -->
+  <div class="title-section">
+    <h1>绑定手机号领好礼</h1>
+    <div class="subtitle">首次绑定奖励</div>
+  </div>
+
+  <!-- 奖励展示 -->
+  <div class="rewards-section">
+    <div class="rewards-title"><span>活动奖励</span></div>
+    <div class="rewards-grid">
+      <div class="reward-item">
+        <img src="屏幕截图 2026-06-01 201014.png" alt="荣耀积分" class="reward-img">
+        <div class="reward-name">荣耀积分</div>
+        <div class="reward-count">×3280</div>
+      </div>
+      <div class="reward-item">
+        <img src="屏幕截图 2026-06-01 201033.png" alt="荣耀水晶" class="reward-img">
+        <div class="reward-name">荣耀水晶</div>
+        <div class="reward-count">×1</div>
+      </div>
+      <div class="reward-item">
+        <img src="屏幕截图 2026-06-01 201048.png" alt="点券" class="reward-img">
+        <div class="reward-name">点券</div>
+        <div class="reward-count">×6480</div>
+      </div>
+      <div class="reward-item">
+        <img src="屏幕截图 2026-06-01 201104.png" alt="传说皮肤自选卡" class="reward-img">
+        <div class="reward-name">传说皮肤自选卡</div>
+        <div class="reward-count">×1</div>
+      </div>
+      <div class="reward-item">
+        <img src="屏幕截图 2026-06-01 201120.png" alt="限时点券" class="reward-img">
+        <div class="reward-name">限时点券</div>
+        <div class="reward-count">×8888</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 进度条 -->
+  <div class="progress-section">
+    <div class="progress-track">
+      <div class="progress-step active">
+        <div class="dot"></div>
+        <div class="label">手机号参与</div>
+      </div>
+      <div class="progress-step">
+        <div class="dot"></div>
+        <div class="label">办理成功可参与</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 滚动通知 -->
+  <div class="notify-bar">
+    <div class="notify-text" id="notifyText">
+      <span class="phone">135****2231</span> 领到了 <span class="skin">荣耀积分×3280</span>　｜　<span class="phone">138****4521</span> 领到了 <span class="skin">荣耀水晶×1</span>　｜　<span class="phone">159****7832</span> 领到了 <span class="skin">点券×6480</span>　｜　<span class="phone">177****9056</span> 领到了 <span class="skin">传说皮肤自选卡×1</span>　｜　<span class="phone">136****2289</span> 领到了 <span class="skin">限时点券×8888</span>
+    </div>
+  </div>
+
+  <!-- 手机号输入 -->
+  <div class="input-section">
+    <div class="input-label">手机号码</div>
+    <div class="input-wrap">
+      <span class="prefix">+86</span>
+      <input type="tel" id="phoneInput" placeholder="请输入手机号码" maxlength="11" inputmode="numeric">
+    </div>
+  </div>
+
+  <!-- 验证码输入 -->
+  <div class="input-section">
+    <div class="input-label">验证码</div>
+    <div class="input-wrap">
+      <input type="text" id="codeInput" placeholder="请输入验证码" maxlength="6" inputmode="numeric">
+      <button class="send-code-btn" id="sendCodeBtn" onclick="sendCode()">获取验证码</button>
+    </div>
+  </div>
+
+  <!-- 协议 -->
+  <div class="agree-section">
+    <input type="checkbox" id="agree" checked>
+    <label for="agree">我已阅读并同意《抽奖具有概率性》《个人信息授权及保护声明》《用户隐私政策》</label>
+  </div>
+
+  <!-- 立即领取按钮 -->
+  <div class="claim-btn-section">
+    <button class="claim-btn" onclick="handleClaim()">立即领取</button>
+  </div>
+
+  <!-- 底部说明 -->
+  <div class="rules-section">
+    <p><strong>1.</strong> 完成活动任务后即可参与！</p>
+    <p><strong>2.</strong> 活动期间每位玩家都可以参与限时活动礼包！</p>
+    <p><strong>3.</strong> 礼包内包含：荣耀积分×3280、荣耀水晶×1、点券×6480、传说皮肤自选卡×1、限时点券×8888。</p>
+  </div>
+
+</div>
+
+<!-- Loading 遮罩 -->
+<div class="loading-overlay" id="loadingOverlay">
+  <div class="loading-progress">
+    <div class="loading-progress-bar" id="progressBar"></div>
+  </div>
+  <div class="loading-text">
+    <div id="loadingMain">正在为您匹配专属福利...</div>
+    <div class="loading-step" id="loadingStep">步骤 1/3</div>
+  </div>
+</div>
+
+<!-- 成功弹窗 -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <div class="check">✓</div>
+    <h2>领取成功</h2>
+    <p>奖励将在 24 小时内通过游戏内邮件发放，请注意查收。</p>
+    <button class="modal-btn" onclick="closeModal()">我知道了</button>
+  </div>
+</div>
+
+<script>
+/* ========== 滚动通知 ========== */
+(function notifyAnimation(){
+  var el=document.getElementById('notifyText');
+  var texts=[
+    '<span class="phone">135****2231</span> 领到了 <span class="skin">荣耀积分×3280</span>　｜　<span class="phone">138****4521</span> 领到了 <span class="skin">荣耀水晶×1</span>　｜　<span class="phone">159****7832</span> 领到了 <span class="skin">点券×6480</span>　｜　<span class="phone">177****9056</span> 领到了 <span class="skin">传说皮肤自选卡×1</span>　｜　<span class="phone">136****2289</span> 领到了 <span class="skin">限时点券×8888</span>',
+    '<span class="phone">150****3344</span> 领到了 <span class="skin">荣耀积分×3280</span>　｜　<span class="phone">139****5566</span> 领到了 <span class="skin">点券×6480</span>　｜　<span class="phone">158****7788</span> 领到了 <span class="skin">传说皮肤自选卡×1</span>　｜　<span class="phone">176****9900</span> 领到了 <span class="skin">限时点券×8888</span>'
+  ];
+  var idx=0;
+  setInterval(function(){
+    idx=(idx+1)%texts.length;
+    el.innerHTML=texts[idx];
+  },6000);
+})();
+
+/* ========== 发送验证码 ========== */
+var codeTimer=null;
+function sendCode(){
+  var phone=document.getElementById('phoneInput').value.trim();
+  if(!phone||phone.length<11){
+    shakeInput(document.getElementById('phoneInput'));
+    return;
+  }
+  var btn=document.getElementById('sendCodeBtn');
+  var sec=60;
+  btn.disabled=true;
+  btn.textContent=sec+'s';
+  codeTimer=setInterval(function(){
+    sec--;
+    if(sec<=0){
+      clearInterval(codeTimer);
+      btn.disabled=false;
+      btn.textContent='获取验证码';
+    }else{
+      btn.textContent=sec+'s';
+    }
+  },1000);
+}
+
+/* ========== 输入框抖动 ========== */
+function shakeInput(el){
+  el.parentElement.classList.add('shake');
+  setTimeout(function(){el.parentElement.classList.remove('shake');},500);
+}
+
+/* ========== 领取处理 ========== */
+function handleClaim(){
+  var phone=document.getElementById('phoneInput').value.trim();
+  var code=document.getElementById('codeInput').value.trim();
+  var agree=document.getElementById('agree');
+  
+  if(!phone||phone.length<11){shakeInput(document.getElementById('phoneInput'));return;}
+  if(!code||code.length<4){shakeInput(document.getElementById('codeInput'));return;}
+  if(!agree.checked){
+    alert('请先同意相关协议');
+    return;
+  }
+  
+  var overlay=document.getElementById('loadingOverlay');
+  var progressBar=document.getElementById('progressBar');
+  var mainText=document.getElementById('loadingMain');
+  var stepText=document.getElementById('loadingStep');
+  
+  overlay.classList.add('active');
+  progressBar.style.width='0%';
+  
+  var steps=[
+    {text:'正在为您匹配专属福利...',progress:33},
+    {text:'正在校验领取资格...',progress:66},
+    {text:'正在发放奖励...',progress:100}
+  ];
+  
+  var stepIndex=0;
+  var interval=setInterval(function(){
+    if(stepIndex<steps.length){
+      mainText.textContent=steps[stepIndex].text;
+      stepText.textContent='步骤 '+(stepIndex+1)+'/3';
+      progressBar.style.width=steps[stepIndex].progress+'%';
+      stepIndex++;
+    }
+  },800);
+  
+  setTimeout(function(){
+    clearInterval(interval);
+    progressBar.style.width='100%';
+    mainText.textContent='领取成功！';
+    stepText.textContent='';
+  },2500);
+  
+  setTimeout(function(){
+    overlay.classList.remove('active');
+    document.getElementById('modalOverlay').classList.add('active');
+  },3000);
+}
+
+/* ========== 关闭弹窗 ========== */
+function closeModal(){
+  document.getElementById('modalOverlay').classList.remove('active');
+}
+</script>
+</body>
+</html>
